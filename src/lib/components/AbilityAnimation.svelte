@@ -86,8 +86,8 @@
 			});
 		// last one is just a delay before the abilities start flying
 
-		let abils = gsap.utils.toArray('#ability-feed > li').reverse();
-		abils.forEach((ele: any) => {
+		let abils = gsap.utils.toArray<HTMLElement>('#ability-feed > li').reverse();
+		abils.forEach((ele) => {
 			abilTL
 				.to(ele, {
 					delay: 0.1,
@@ -160,18 +160,22 @@
 	<div id="ability-whole">
 		<ul class="sc" id="ability-feed">
 			<!-- double element so margin is included in the 100% move action as the items drop -->
-			<li><span>ai powered app</span></li>
-			<li><span>data modeling</span></li>
-			<li><span>python/rust</span></li>
 			<li><span>react/next/svelte</span></li>
-			<li><span>animation/gsap</span></li>
-			<li><span>svg/canvas</span></li>
+			<li><span>creative coding</span></li>
+			<li><span>web animation</span></li>
+			<li><span>motion graphics</span></li>
+			<li><span>design systems</span></li>
+			<li><span>prototyping</span></li>
+			<li><span>data modeling</span></li>
+			<li><span>product design</span></li>
 			<li><span>ui design</span></li>
-			<li><span>ux research</span></li>
+			<li><span>typography</span></li>
 			<li><span>illustration</span></li>
-			<li><span>print production</span></li>
+			<li><span>infographics</span></li>
 			<li><span>editorial design</span></li>
+			<li><span>print production</span></li>
 			<li><span>branding</span></li>
+			<li><span>content strategy</span></li>
 			<li><span>creative direction</span></li>
 		</ul>
 		<svg
@@ -249,7 +253,7 @@
 			<span class="sc">fig.1:</span> expanding the <span class="sc">depth</span>
 			and <span class="sc">breadth</span> of <span class="sc">ability</span>
 		</span>
-		<button class="replay" aria-label="Replay" bind:this={replay} />
+		<button class="replay" aria-label="Replay" bind:this={replay}></button>
 	</figcaption>
 </figure>
 

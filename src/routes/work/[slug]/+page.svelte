@@ -36,7 +36,7 @@
 	</header>
 
 	<div class="content">
-		{#each client.blocks as block}
+		{#each client.blocks as block, i (i)}
 			<ContentBlock {block} />
 		{/each}
 	</div>

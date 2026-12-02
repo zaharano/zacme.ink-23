@@ -34,7 +34,7 @@
 		<h2>{data.heading}</h2>
 	{/if}
 	<ol>
-		{#each data.items as item}
+		{#each data.items as item (item)}
 			<li class="deliverable-item">{item}</li>
 		{/each}
 	</ol>

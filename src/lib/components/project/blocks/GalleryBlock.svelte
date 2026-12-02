@@ -33,7 +33,7 @@
 
 <div class="gallery-block" bind:this={container}>
 	<div class="gallery" style="--columns: {columns}">
-		{#each data.images as image}
+		{#each data.images as image (image.src)}
 			<div class="gallery-item">
 				<img src={image.src} alt={image.alt} />
 			</div>

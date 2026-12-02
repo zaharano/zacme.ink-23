@@ -74,7 +74,7 @@
 	</div>
 
 	<div class="metrics-grid">
-		{#each data.metrics as metric}
+		{#each data.metrics as metric, i (i)}
 			<div class="metric-card">
 				{#if metric.icon}
 					<div class="metric-icon">{metric.icon}</div>

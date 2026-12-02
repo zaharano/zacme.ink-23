@@ -58,7 +58,7 @@
 			{/if}
 			<div class="infotainer">
 				<div class="tags">
-					{#each tags as tag, i}
+					{#each tags as tag, i (tag)}
 						<span>
 							{tag}
 							{#if i < tags.length - 1}

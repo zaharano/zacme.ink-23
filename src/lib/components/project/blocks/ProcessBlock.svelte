@@ -69,7 +69,7 @@
 	</div>
 
 	<div class="phases-container">
-		{#each data.phases as phase, index}
+		{#each data.phases as phase, index (index)}
 			<div class="phase-card">
 				<div class="phase-number">{index + 1}</div>
 				<h3 class="phase-title">{phase.title}</h3>

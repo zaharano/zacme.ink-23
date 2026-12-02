@@ -1,6 +1,8 @@
-<a href="/#clients" class="back-link">
-	← Back to work
-</a>
+<script lang="ts">
+	import { resolve } from '$app/paths';
+</script>
+
+<a href={resolve('/#clients')} class="back-link"> ← Back to work </a>
 
 <style>
 	.back-link {

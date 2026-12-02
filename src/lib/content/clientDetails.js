@@ -44,7 +44,7 @@ export const clientDetails = {
 			src: './assets/gal-RACsite.png',
 			alt: 'A thumbnail of the Rent-A-Christmas website',
 			tags: ['illustration', 'branding', 'webdev'],
-			body: 'A years-long partnership developing brand identity, a playful illustration library, and marketing collateral for this full-service Christmas decoration rental company. Capped off with a modern headless e-commerce website build that weaves the whimsical brand throughout a professional and modern rental experience.',
+			body: 'A years-long partnership developing brand identity, a playful illustration library, and marketing collateral for this full-service Christmas decoration rental company. Capped off with a modern headless e-commerce website build that weaves the whimsical brand throughout a professional and modern rental experience.'
 		},
 		blocks: [
 			{
@@ -68,15 +68,15 @@ export const clientDetails = {
 				data: {
 					heading: 'What I Built',
 					items: [
-						'Headless e-commerce website (Shopify + Sanity CMS)',	
+						'Headless e-commerce website (Shopify + Sanity CMS)',
 						'Product catalog system for 500+ holiday decoration items',
 						'Blog and sales funnel content system',
 						'Streamlined checkout and cart experience for rental business',
 						'Content management system for blog and seasonal updates',
 						'Signature illustration style development',
 						'Brand style guide and illustration system and library',
-						'Custom iconography and graphic elements'		
-							],
+						'Custom iconography and graphic elements'
+					]
 				}
 			},
 			{
@@ -226,9 +226,7 @@ export const clientDetails = {
 			{
 				type: 'gallery',
 				data: {
-					images: [
-						{ src: '/assets/gal-LSFmag.png', alt: 'LSF Magazine spread' }
-					],
+					images: [{ src: '/assets/gal-LSFmag.png', alt: 'LSF Magazine spread' }],
 					columns: 1
 				}
 			},

@@ -117,7 +117,7 @@
 		<ClickOutside bind:this={clickOutside} exclude={[hamburglar]} on:clickoutside={handleClick}>
 			<nav class="menu" transition:fly={{ y: 50, duration: 180 }}>
 				<ul>
-					{#each menu as { txt, href }, i}
+					{#each menu as { txt, href }, i (href)}
 						{#if open}
 							<li in:fly={{ y: -35, duration: 140, delay: i * 70 + 100 }}>
 								<a href="#{href}" on:click={(e) => menuAct(href, e)}>{txt}</a>

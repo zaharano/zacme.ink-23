@@ -21,19 +21,14 @@
 	<div class="client-card" class:reverse={index % 2 !== 0} class:imgLoaded>
 		<div class="image-container">
 			{#if intersecting}
-				<img
-					{src}
-					{alt}
-					on:load={() => (imgLoaded = true)}
-					class:loaded={imgLoaded}
-				/>
+				<img {src} {alt} on:load={() => (imgLoaded = true)} class:loaded={imgLoaded} />
 			{:else}
 				<div class="placeholder"></div>
 			{/if}
 		</div>
 		<div class="content-container">
 			<div class="tags">
-				{#each tags as tag, i}
+				{#each tags as tag, i (tag)}
 					<span class="sc">
 						{tag}{#if i < tags.length - 1}&nbsp;//&nbsp;{/if}
 					</span>

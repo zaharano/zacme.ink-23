@@ -9,14 +9,14 @@
 <section>
 	<SectionHead id="clients" text="Selected Work" />
 	<div class="client-list">
-		{#each clients as client, i}
+		{#each clients as client, i (client.slug)}
 			<ClientCard {...client} index={i} />
 		{/each}
 	</div>
 
 	<SectionHead id="projects" text="Personal Projects" />
 	<div class="gallery">
-		{#each personalProjects as project}
+		{#each personalProjects as project (project.title)}
 			<ProjectCard {...project} />
 		{/each}
 	</div>

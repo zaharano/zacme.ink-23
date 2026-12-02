@@ -463,21 +463,21 @@
 			<span class="word designer" bind:this={desWord}> designer, </span>
 			<div class="guide-wrap" style="right: 70%;bottom: .3em;">
 				<div class="guide-y-ends">
-					<div class="guide-y-line" />
+					<div class="guide-y-line"></div>
 				</div>
 			</div>
 			<div class="guide-wrap" style="right: .1em;bottom: 80%;">
 				<div class="guide-x-ends">
-					<div class="guide-x-line" />
+					<div class="guide-x-line"></div>
 				</div>
 			</div>
 		</span>
 		<span class="word animator" bind:this={animWord}> animator </span>
 		and
 		<span class="word code" bind:this={codeWord}>
-			<span class="code-tag code-open" />
-			<span class="code-em">front-end dev.</span>
-			<span class="code-tag code-close" />
+			<span class="code-tag code-open"></span>
+			<span class="code-em">developer.</span>
+			<span class="code-tag code-close"></span>
 		</span>
 	</h1>
 </section>

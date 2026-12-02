@@ -5,6 +5,7 @@
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 
 	/** @param {MouseEvent} e */
 	function handleLogoClick(e) {
@@ -31,7 +32,7 @@
 
 <header>
 	<div class="header-container">
-		<a href="/" aria-label="Home" on:click={handleLogoClick}>
+		<a href={resolve('/')} aria-label="Home" on:click={handleLogoClick}>
 			<svg class="header-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.75 143.68">
 				<g id="lines">
 					<path
