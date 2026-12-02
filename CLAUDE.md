@@ -46,28 +46,29 @@ npm run format
 **Testing:**
 
 ```bash
-npm run test              # runs both integration and unit tests
-npm run test:integration  # Playwright tests
-npm run test:unit         # Vitest tests
+npm run test              # Playwright integration tests (currently none active)
 ```
 
 ## Critical Setup Requirements
 
-**GSAP Premium License:** This site uses Club Greensock premium features (DrawSVGPlugin, Physics2DPlugin, GSDevTools). A valid GSAP license key is required in `.npmrc` for installation and builds:
+**GSAP:** Uses the free public `gsap` package (all plugins incl. DrawSVGPlugin, Physics2DPlugin, GSDevTools are free since 3.13). No license token or private registry is needed.
 
-```
-//npm.greensock.com/:_authToken=YOUR_TOKEN_HERE
-@gsap:registry=https://npm.greensock.com
-```
+**Stack:** Svelte 5 (components still in legacy non-runes syntax), SvelteKit 3, Vite 8, TypeScript 6, Node 22+. Kit 3 specifics:
+
+- There is no `svelte.config.js`; adapter and preprocess are passed to `sveltekit({...})` in `vite.config.ts`.
+- Use `#lib/...` imports (package.json `imports`), not `$lib`.
+- Use `$app/state`, not `$app/stores`. Internal links use `resolve()` from `$app/paths` (lint rule).
+- `{#each}` blocks need keys (lint rule).
+- Don't run blanket `npm audit fix` without rebuilding; transitive bumps have broken the build before.
 
 ## Architecture
 
-**Framework:** SvelteKit with TypeScript, adapter configured for Vercel deployment (svelte.config.js:3)
+**Framework:** SvelteKit with TypeScript, adapter configured for Vercel deployment (vite.config.ts)
 
 **Route structure:**
 
 - `/` (src/routes/+page.svelte) - Main landing page composed of section components
-- `/projects/[slug]/+page.svelte` - Individual project pages (currently being added)
+- `/work/[slug]/+page.svelte` - Prerendered client case-study pages built from content blocks
 
 **Component organization:**
 
@@ -77,9 +78,9 @@ npm run test:unit         # Vitest tests
 
 **Content management:**
 
-- Project data lives in `src/lib/content/projectContent.js` as an exportable array
-- Each project object contains: src, alt, tags, title, body, button (with txt/href), and optional secondButton
-- Projects link to external Behance case studies and live sites
+- Client work ("Selected Work"): `src/lib/content/clientDetails.js`. Each client has slug, title, subtitle, heroImage, cardData, and `blocks` (types rendered by `src/lib/components/project/ContentBlock.svelte`: stats, textImage, deliverables, gallery, link, fullBleed, video, outcomes, challenge, process, comingSoon). Each gets a `/work/[slug]` page.
+- Personal projects: `src/lib/content/projectContent.js`, cards only (no detail pages), linking to demos.
+- See HANDOFF.md for in-progress content work.
 
 **Animation approach:**
 
@@ -97,7 +98,7 @@ npm run test:unit         # Vitest tests
 
 **SSR configuration:**
 
-- GSAP and sharp are marked as `noExternal` in vite.config.ts:10 to prevent SSR issues
+- GSAP is marked as `noExternal` in vite.config.ts to prevent SSR issues
 - IntersectionObserver component handles lazy loading with SSR compatibility
 
 **Static assets:**
