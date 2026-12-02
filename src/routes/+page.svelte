@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { afterNavigate } from '$app/navigation';
 	import Hero from '../lib/sections/Hero.svelte';
 	import FigSection from '../lib/sections/FigSection.svelte';
 	import ProjectSection from '../lib/sections/ProjectSection.svelte';
@@ -8,9 +8,11 @@
 
 	// Use navigation state to force Hero remount
 	let heroKey = 0;
-	$: if ($page.url.pathname === '/') {
-		heroKey++;
-	}
+	afterNavigate(({ type, to }) => {
+		if (type !== 'enter' && to?.url.pathname === '/') {
+			heroKey++;
+		}
+	});
 </script>
 
 <svelte:head>

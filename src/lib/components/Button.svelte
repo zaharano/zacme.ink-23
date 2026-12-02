@@ -4,7 +4,7 @@
 </script>
 
 <a {href}>
-	<button tabindex="0">{txt}<span /></button>
+	<button tabindex="0">{txt}<span></span></button>
 </a>
 
 <style>

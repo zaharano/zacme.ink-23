@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { clientDetails } from '$lib/content/clientDetails.js';
+import { clientDetails } from '#lib/content/clientDetails.js';
 
 export const prerender = true;
 

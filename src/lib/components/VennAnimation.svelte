@@ -1079,7 +1079,7 @@
 		<span>
 			<span class="sc">fig.2:</span> finding <span class="sc">magic</span> in the middle
 		</span>
-		<button class="replay" aria-label="Replay" bind:this={replay} />
+		<button class="replay" aria-label="Replay" bind:this={replay}></button>
 	</figcaption>
 </figure>
 

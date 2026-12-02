@@ -4,12 +4,11 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	$: isHomepage = $page.url.pathname === '/';
-
+	/** @param {MouseEvent} e */
 	function handleLogoClick(e) {
-		if (isHomepage) {
+		if (page.url.pathname === '/') {
 			e.preventDefault();
 			gsap.to(window, { duration: 0.8, scrollTo: 0, ease: 'power2.out' });
 		}
@@ -77,7 +76,7 @@
 			</svg>
 		</a>
 		<Menu />
-		<div class="header-bg" />
+		<div class="header-bg"></div>
 	</div>
 </header>
 

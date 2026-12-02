@@ -3,7 +3,7 @@
 	import { gsap } from 'gsap';
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 	import { fly } from 'svelte/transition';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import ClickOutside from './ClickOutside.svelte';
 
 	let open = false;
@@ -11,8 +11,6 @@
 	// this is a ref that gets bound to the hamburger button
 	let hamburglar: HTMLButtonElement;
 	let clickOutside;
-
-	$: isHomepage = $page.url.pathname === '/';
 
 	const menu = [
 		{
@@ -38,7 +36,7 @@
 	];
 
 	function menuAct(t: string, e: MouseEvent) {
-		if (isHomepage) {
+		if (page.url.pathname === '/') {
 			e.preventDefault();
 			handleClick();
 			const element = document.getElementById(t);

@@ -28,7 +28,7 @@
 					class:loaded={imgLoaded}
 				/>
 			{:else}
-				<div class="placeholder" />
+				<div class="placeholder"></div>
 			{/if}
 		</div>
 		<div class="content-container">

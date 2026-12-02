@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-	import ContentBlock from '$lib/components/project/ContentBlock.svelte';
-	import BackButton from '$lib/components/project/BackButton.svelte';
+	import ContentBlock from '#lib/components/project/ContentBlock.svelte';
+	import BackButton from '#lib/components/project/BackButton.svelte';
 
 	export let data;
 	const { client } = data;
