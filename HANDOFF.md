@@ -34,36 +34,20 @@ Last updated: 2026-12-03. Work happens on the `dev` branch; Vercel auto-deploys 
 - **Personal projects** are **cards only**, no detail pages (data in `src/lib/content/projectContent.js`): Corpo Adventure / "corposim" (demo at https://corpomega.vercel.app/), Stolen Antiquities, Mirepoix (WIP food app), and maybe Whence They Came (WIP game).
 - All the external case-study links are Behance (`behance.net/gallery/...`), plus the Behance profile link in `src/lib/components/Footer.svelte`. No `myportfolio.com` links were found.
 
-### Content: progress log (interview rounds)
+### Content: status
 
-Source material: the Behance pages can't be fetched from the cloud container (JS bot check), so the owner pastes their text into the chat. Each client is spread across several Behance pages; the on-site page consolidates them. Behance text is the source of truth over the older drafted copy.
+**Format decision (owner):** client pages are lean: a stats row, two or three sentences, an image gallery, and a link to the live site where there is one. No process write-ups, challenge/outcome sections or deliverables lists. Don't interview for backstory.
 
-- **RAC: done** (Round 2). Rewritten from the Behance pages "Rent-A-Christmas Website" (2024) and "Rent-A-Christmas Illustrations" (2020). Blocks: stats, about, Askew illustration style (gal-RACbuses), brand library (gal-RACvalues), challenge/solution (headless Shopify + Sanity, Hydrogen/Remix, TS, Tailwind), design (gal-RACsite), "Under the Hood" deliverables, gallery (style guide + RAC_STYLE), and a "Visit the site" link. Dropped the Behance button and the unsupported claims ("streamlined checkout", "blog"). Open: the owner has a Figma brand-guide prototype link; ask whether it's public and should be linked.
-- **PEX: first pass done** (Round 2). Rewritten from the Behance pages "PEX Onboarding", "PEX@Work" and "PEX in the Physical World" (all 2021). Blocks: stats, about, onboarding challenge/approach, PEX@Work (gal-PEXatWork), outcomes (4× KB traffic and 18 videos are the owner's own figures), email/marketing design system, physical branding (gal-PEXSpaces.jpg), "Across the Years" deliverables (incl. the owner-confirmed research / prototypes / React / accessibility items), gallery (gal-PEXcard, gal-PEXcompsMocks, gal-PEXvids). Removed the Behance buttons. Unconfirmed: the years `2018-2023` (start may be 2017) and the role label. The owner hasn't pasted the "PEX Card Comps and Mockups" Behance page; the card gallery has alt text only.
-- **Next: the owner wants help telling the longer story of RAC and PEX** (years of work, much of it not on Behance). Interview questions are in flight; fold the answers into both pages.
-- Fixed a latent bug: OutcomesBlock and ProcessBlock cards stayed at `scale(0)` because a CSS `transition: transform` fought GSAP's `from` tween. The hover lift now uses the `translate` property, plus `clearProps`.
-- **Owner answers so far:** Tribeca = regenerative aesthetics (plastic surgery), new Webflow site and help with a rebrand, 2024–2026, skills brand strategy / web design / web dev, site is live (URL not yet given), outcome "increased traffic and client uptake" (no numbers). PEX ≈ 2017/18–2023 (start year unconfirmed), and all listed deliverables are confirmed. LSF = a (now defunct) science-history nonprofit telling the story of the life sciences and biotech, and its deliverables are confirmed.
+All four client pages are built in that format (`src/lib/content/clientDetails.js`). Behance buttons are removed.
 
-### Content: open questions for the owner (Round 1, unanswered)
+Remaining gaps (fill them when the owner provides them; don't ask for more than this):
 
-**Tribeca Aesthetics** (currently placeholder image + "coming soon")
-
-1. Who is the client and what did they need, in a sentence or two?
-2. What did you do (brand identity, website, marketing materials, other)? Proudest piece?
-3. If you built the site, what stack?
-4. Placeholder says 2024 and "Designer & Developer". Correct?
-5. Is the site live / should we link it? Any outcome worth mentioning (launch, bookings, traffic, even roughly)?
-6. Images: none in the repo. Need 2–3 (logo, site screenshots, mockups) dropped into `static/assets/`.
-
-**Fact-check existing copy** (it reads as drafted, possibly by AI, and has specifics that may be invented)
-
-- RAC: "500+ holiday decoration items", "Shopify + Sanity CMS", 2020–2025.
-- PEX: 2020–2021; did the owner actually do "user research and usability testing" and "production-ready React components"?
-- LSF: "8 quarterly magazine issues (60+ pages each)", 2016–2018.
+- **Tribeca:** live site URL (then add a `link` block), screenshots for `heroImage` / `cardData.src` / a gallery (currently `ph.svg`).
+- **PEX:** start year is unconfirmed (owner said 2017 or 2018; page says 2018).
+- **RAC:** optional link to the Figma brand guide, if it's public.
 
 ### Content: later rounds
 
-- Round 2+: go deeper on RAC, PEX, LSF one at a time (what they did, outcome, which images to show).
 - Then the personal project cards: title, one-line description (under ~120 chars), tags, image, link/button text for each. Stolen Antiquities and Mirepoix currently use the placeholder `ph.svg` and `href: '#'`. Whence They Came has no card yet.
 - Decide whether to keep the Behance links as secondary "View on Behance" buttons or drop them.
 
