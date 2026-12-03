@@ -34,6 +34,7 @@
 
 		// Stagger phase cards
 		gsap.from('.phase-card', {
+			clearProps: 'all',
 			opacity: 0,
 			y: 40,
 			stagger: 0.15,
@@ -118,12 +119,13 @@
 		border-radius: 10px;
 		padding: 2rem;
 		box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.08);
-		transition: transform 0.3s ease;
+		/* Hover lift uses `translate`, not `transform`, so it can't fight GSAP's entrance */
+		transition: translate 0.3s ease;
 		position: relative;
 	}
 
 	.phase-card:hover {
-		transform: translateY(-4px);
+		translate: 0 -4px;
 	}
 
 	.timeline .phase-card {

@@ -152,48 +152,101 @@ export const clientDetails = {
 	pex: {
 		slug: 'pex',
 		title: 'PEX',
-		subtitle: 'Digital product design and development',
+		subtitle: 'Product, marketing, and brand design for a spend management platform',
 		heroImage: '/assets/gal-PEXOnboarding.png',
 		// Gallery card data
 		cardData: {
 			src: './assets/gal-PEXOnboarding.png',
 			alt: 'A thumbnail showing the stepper component of PEX onboarding',
-			tags: ['emails', 'documentation', 'branding'],
-			body: 'Improving the user experience of onboarding and platform usage at PEX.',
-			button: {
-				txt: 'welcome aboard',
-				href: 'https://www.behance.net/gallery/130217977/PEX-Onboarding'
-			}
+			tags: ['ux', 'email', 'video', 'branding'],
+			body: 'Years of design across product, marketing, and brand at PEX: onboarding, feature education videos, an email design system, and branding out in the physical world.'
 		},
 		blocks: [
 			{
 				type: 'stats',
 				data: {
 					domain: 'B2B Fintech',
-					year: '2020-2021',
+					year: '2018-2023',
 					role: 'UX Designer & Developer',
-					skills: ['UX Design', 'Front-end Development', 'User Research', 'Design Systems']
+					skills: ['UX Design', 'Email Design', 'Video Production', 'Design Systems']
 				}
 			},
 			{
 				type: 'textImage',
 				data: {
 					heading: 'About the Client',
-					text: '<p>PEX provides corporate card and spend management software for businesses. I worked on multiple initiatives to improve their digital product experience, from onboarding flows to design system development.</p>'
+					text: "<p>PEX provides prepaid business Visa cards and spend management software that let companies fund staff spending, set spend rules, capture receipts, and reconcile expenses. I worked with PEX's product, marketing, sales, and customer success teams on a long run of projects, from onboarding and user education to card design and trade-show booths.</p>"
+				}
+			},
+			{
+				type: 'challenge',
+				data: {
+					challenge: {
+						heading: 'Onboarding: The Problem',
+						text: '<p>Sales and customer success flagged high attrition among new users. Security and identity verification make financial onboarding long, and users told us they felt lost: unsure whether things were moving, when they could use their account, and frustrated by each new step when they thought they were nearly done.</p>'
+					},
+					solution: {
+						heading: 'Onboarding: The Approach',
+						text: '<p>We couldn\'t remove steps or shorten processing, so we got much better at signalling. I redesigned the onboarding email series around a clear stepper component, placed at the top and bottom of every email, with error states and a button to fix each problem, and stated how long every step would take.</p><p>We also used the waiting time: short "Did you know you can start doing this now?" emails pointed new users to features like custom spend rules and card groups, and a streamlined Getting Started guide stepped through the basics.</p>'
+					}
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'PEX@Work',
+					text: "<p>Accounts with flagging engagement often weren't using PEX's more advanced features. Marketing, sales, and product teamed up on a campaign to train existing users, and many features were best taught by showing them.</p><p>I produced a series of narrated screen-capture videos with light motion graphics: twelve at first, then re-produced and expanded to eighteen when the platform was overhauled in 2019. They went into knowledge-base articles and a targeted email and landing page campaign, and sales used them in demos. After testing richer emails, the clear winner was linking straight to the video.</p>",
+					image: {
+						src: '/assets/gal-PEXatWork.png',
+						alt: 'A PEX@Work email with a video thumbnail for Receipt Capture'
+					},
+					imagePosition: 'left'
+				}
+			},
+			{
+				type: 'outcomes',
+				data: {
+					summary:
+						'Onboarding retention rose modestly even though time to first spend stayed the same, and new users started using features like custom spend rules earlier. The PEX@Work emails beat comparable emails on opens and click-through, and usage of the targeted features increased.',
+					metrics: [
+						{ value: '4×', label: 'Traffic to knowledge-base articles with videos added' },
+						{ value: '18', label: 'Feature demo videos produced' }
+					]
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'A Design System for Email and Marketing',
+					text: '<p>This work happened during and after a complete overhaul of the PEX web app, which moved to the Clarity UI framework. I brought that visual language into the email series and guides for consistency, especially for new users. The Figma components and styles I built for them became the basis of an expanded design system for PEX emails and marketing pages.</p>'
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'PEX in the Physical World',
+					text: "<p>I designed branding for PEX's entryway and front of office (mostly for an audience of PEX employees), mocking up a range of concepts that the team voted on. I also designed trade-show pieces, from pop-up banners and tablecloths to larger booths and swag.</p>",
+					image: {
+						src: '/assets/gal-PEXSpaces.jpg',
+						alt: 'A PEX trade-show booth with a pop-up banner and branded tablecloth'
+					}
 				}
 			},
 			{
 				type: 'deliverables',
 				data: {
-					heading: 'What I Built',
+					heading: 'Across the Years',
 					items: [
-						'Redesigned customer onboarding flow with progressive disclosure',
-						'Visual stepper component for multi-step processes',
+						'Onboarding email series with a stepper component and error states',
+						'Getting Started guide and knowledge-base documentation layout',
+						'PEX@Work feature videos, emails, and landing pages',
+						'Figma design system for emails and marketing pages',
 						'User research and usability testing',
-						'Design system components and documentation',
 						'Prototypes for user testing and stakeholder buy-in',
 						'Production-ready React components',
-						'Accessibility improvements across the platform'
+						'Accessibility improvements across the platform',
+						'Card design comps and product mockups',
+						'Office branding and trade-show materials'
 					]
 				}
 			},
@@ -201,24 +254,18 @@ export const clientDetails = {
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-PEXOnboarding.png', alt: 'PEX onboarding flow' },
-						{ src: '/assets/gal-PEXSpaces.jpg', alt: 'PEX brand work' }
+						{ src: '/assets/gal-PEXcard.png', alt: 'A grid of PEX card design comps' },
+						{
+							src: '/assets/gal-PEXcompsMocks.png',
+							alt: 'PEX cards beside a phone showing the PEX app'
+						},
+						{ src: '/assets/gal-PEXvids.png', alt: 'PEX mobile app screens with the PEX logo' }
 					],
-					columns: 2
-				}
-			},
-			{
-				type: 'link',
-				data: {
-					primary: {
-						text: 'View on Behance',
-						href: 'https://www.behance.net/gallery/130217977/PEX-Onboarding'
-					}
+					columns: 3
 				}
 			}
 		]
 	},
-
 	lsf: {
 		slug: 'lsf',
 		title: 'Life Science Foundation',

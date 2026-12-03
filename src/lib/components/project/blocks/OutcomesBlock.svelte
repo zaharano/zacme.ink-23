@@ -40,6 +40,7 @@
 		gsap.from('.metric-card', {
 			scale: 0,
 			opacity: 0,
+			clearProps: 'all',
 			stagger: 0.1,
 			duration: 0.8,
 			ease: 'elastic.out(1, 0.5)',
@@ -140,11 +141,12 @@
 		padding: 2rem 1.5rem;
 		text-align: center;
 		box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.08);
-		transition: transform 0.3s ease;
+		/* Hover lift uses `translate`, not `transform`, so it can't fight GSAP's scale-in */
+		transition: translate 0.3s ease;
 	}
 
 	.metric-card:hover {
-		transform: translateY(-4px);
+		translate: 0 -4px;
 	}
 
 	.metric-icon {
