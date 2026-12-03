@@ -48,14 +48,11 @@ Remaining gaps (fill them when the owner provides them; don't ask for more than 
 
 ### Content: later rounds
 
-- Then the personal project cards: title, one-line description (under ~120 chars), tags, image, link/button text for each. Stolen Antiquities and Mirepoix currently use the placeholder `ph.svg` and `href: '#'`. Whence They Came has no card yet.
-- Decide whether to keep the Behance links as secondary "View on Behance" buttons or drop them.
+- Personal project cards: title, one-line description (under ~120 chars), tags, image, link/button text for each. Stolen Antiquities and Mirepoix currently use the placeholder `ph.svg` and `href: '#'`. Whence They Came has no card yet.
 
 ### Content cleanup already spotted
 
-- PEX and LSF `cardData` still have Behance `button`s; cards now link to the on-site page, so these are likely dead data.
-- Tribeca `cardData.button.href` is `'#'`.
-- Unused images in `static/assets/` that could fill galleries: `gal-RACbuses`, `gal-RACvalues`, `RAC_STYLE`, `gal-PEXcard`, `gal-PEXvids`, `gal-PEXatWork`, `gal-PEXcompsMocks`, `gal-LSFbook`, `gal-Ghosh`, `gal-Ghosh2` (Ghosh isn't in the project list; ask before using).
+- Still unused in `static/assets/`: `RAC_STYLE`, `gal-PEXSpaces.png`, `gal-Ghosh`, `gal-Ghosh2` (Ghosh isn't in the project list; ask before using).
 - Duplicates to delete: `gal-LSFbook copy.webp`, `gal-RACbuses copy.webp`, `gal-RACStyleGuide copy.webp` (check they're unreferenced first).
 
 ### Optional tech follow-ups
