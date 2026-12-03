@@ -1,6 +1,6 @@
 # Handoff: getting zacme.ink deploying again + finishing project pages
 
-Last updated: 2026-12-02. Work happens on the `dev` branch; Vercel auto-deploys `main`.
+Last updated: 2026-12-03. Work happens on the `dev` branch; Vercel auto-deploys `main`.
 
 ## Goal
 
@@ -34,6 +34,13 @@ Last updated: 2026-12-02. Work happens on the `dev` branch; Vercel auto-deploys 
 - **Personal projects** are **cards only**, no detail pages (data in `src/lib/content/projectContent.js`): Corpo Adventure / "corposim" (demo at https://corpomega.vercel.app/), Stolen Antiquities, Mirepoix (WIP food app), and maybe Whence They Came (WIP game).
 - All the external case-study links are Behance (`behance.net/gallery/...`), plus the Behance profile link in `src/lib/components/Footer.svelte`. No `myportfolio.com` links were found.
 
+### Content: progress log (interview rounds)
+
+Source material: the Behance pages can't be fetched from the cloud container (JS bot check), so the owner pastes their text into the chat. Each client is spread across several Behance pages; the on-site page consolidates them. Behance text is the source of truth over the older drafted copy.
+
+- **RAC: done** (Round 2). Rewritten from the Behance pages "Rent-A-Christmas Website" (2024) and "Rent-A-Christmas Illustrations" (2020). Blocks: stats, about, Askew illustration style (gal-RACbuses), brand library (gal-RACvalues), challenge/solution (headless Shopify + Sanity, Hydrogen/Remix, TS, Tailwind), design (gal-RACsite), "Under the Hood" deliverables, gallery (style guide + RAC_STYLE), and a "Visit the site" link. Dropped the Behance button and the unsupported claims ("streamlined checkout", "blog"). Open: the owner has a Figma brand-guide prototype link; ask whether it's public and should be linked.
+- **Owner answers so far:** Tribeca = regenerative aesthetics (plastic surgery), new Webflow site and help with a rebrand, 2024–2026, skills brand strategy / web design / web dev, site is live (URL not yet given), outcome "increased traffic and client uptake" (no numbers). PEX ≈ 2017/18–2023 (start year unconfirmed), and all listed deliverables are confirmed. LSF = a (now defunct) science-history nonprofit telling the story of the life sciences and biotech, and its deliverables are confirmed.
+
 ### Content: open questions for the owner (Round 1, unanswered)
 
 **Tribeca Aesthetics** (currently placeholder image + "coming soon")
@@ -59,7 +66,6 @@ Last updated: 2026-12-02. Work happens on the `dev` branch; Vercel auto-deploys 
 
 ### Content cleanup already spotted
 
-- The RAC page has a link block whose primary button text is a placeholder: `'Vis'` (should be something like "Visit the site").
 - PEX and LSF `cardData` still have Behance `button`s; cards now link to the on-site page, so these are likely dead data.
 - Tribeca `cardData.button.href` is `'#'`.
 - Unused images in `static/assets/` that could fill galleries: `gal-RACbuses`, `gal-RACvalues`, `RAC_STYLE`, `gal-PEXcard`, `gal-PEXvids`, `gal-PEXatWork`, `gal-PEXcompsMocks`, `gal-LSFbook`, `gal-Ghosh`, `gal-Ghosh2` (Ghosh isn't in the project list; ask before using).

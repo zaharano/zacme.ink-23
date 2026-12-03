@@ -37,7 +37,7 @@ export const clientDetails = {
 	rac: {
 		slug: 'rac',
 		title: 'Rent-A-Christmas',
-		subtitle: 'Ecommerce platform and brand development',
+		subtitle: 'Brand illustration, identity, and a headless e-commerce site',
 		heroImage: '/assets/gal-RACsite.png',
 		// Gallery card data
 		cardData: {
@@ -53,29 +53,72 @@ export const clientDetails = {
 					domain: 'Consumer & Commercial Rentals',
 					year: '2020-2025',
 					role: 'Full-stack Developer & Brand Designer',
-					skills: ['Full-stack Development', 'Illustration', 'Brand Design', 'E-commerce']
+					skills: ['Illustration', 'Brand Design', 'Web Design', 'Full-stack Development']
 				}
 			},
 			{
 				type: 'textImage',
 				data: {
 					heading: 'About the Client',
-					text: '<p>Rent-A-Christmas is a holiday decoration company that transforms homes and businesses for the season. They needed a modern ecommerce platform to handle their extensive product catalog and a cohesive visual identity for their brand.</p>'
+					text: '<p>Rent-A-Christmas is a full-service Christmas decoration rental company for homes and businesses. Over several years I developed their brand identity and illustration library, their print and digital collateral, and a Shopify Themes brochure site, before rebuilding the site as a headless e-commerce platform for the launch of their rental store.</p>'
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'An Askew Illustration Style',
+					text: "<p>The first illustration task was a set showing the kinds of businesses that use Rent-A-Christmas. We landed on a style I called 'Askew': bright, playful, and inspired by 1950s cartoons. There are no 90-degree angles. Anywhere a line would be vertical or horizontal, I pushed it slightly off.</p><p>That set kicked off the style that became a fundamental part of the brand.</p>",
+					image: {
+						src: '/assets/gal-RACbuses.png',
+						alt: 'Four illustrated buildings in snow globes: a cafe, a hotel, a hospital, and an office tower'
+					},
+					imagePosition: 'left'
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'Building a Brand Library',
+					text: "<p>Later sets for the website illustrated the service's benefits and the company's values, and established the brand's recurring characters, like the elves. I collected the illustrations, colors, type, and colorful asymmetric shapes into a brand style guide.</p>",
+					image: {
+						src: '/assets/gal-RACvalues.png',
+						alt: 'Illustrations of elves carrying gifts and a decorated tree on colorful rounded shapes'
+					}
+				}
+			},
+			{
+				type: 'challenge',
+				data: {
+					challenge: {
+						heading: 'The Website Problem',
+						text: '<p>RAC was launching a rental e-commerce initiative and had outgrown the Shopify Themes site builder. They wanted control over the e-commerce interaction and room to expand their sales funnel content, on an aggressive timeline to launch well before Christmas.</p>'
+					},
+					solution: {
+						heading: 'The Headless Approach',
+						text: "<p>I kept the 500+ item product catalog and inventory in Shopify and moved all other content into the Sanity headless CMS. The front end is built on Shopify's Hydrogen (a Remix-based React framework) with TypeScript and Tailwind, querying with GraphQL and GROQ.</p>"
+					}
+				}
+			},
+			{
+				type: 'textImage',
+				data: {
+					heading: 'Playful, but Professional',
+					text: "<p>I designed the site in Figma, taking cues from Tailwind UI. The illustration library had to be balanced against a clean, modern layout that kept the professional, 'authority in the field' tone RAC's stakeholders wanted, so the illustrations and asymmetric shapes appear as accents.</p><p>The shapes are used throughout the site, both as clip-paths framing images and as SVG backgrounds, some pre-selected and some chosen at random on load.</p>",
+					image: {
+						src: '/assets/gal-RACsite.png',
+						alt: 'The Rent-A-Christmas website'
+					}
 				}
 			},
 			{
 				type: 'deliverables',
 				data: {
-					heading: 'What I Built',
+					heading: 'Under the Hood',
 					items: [
-						'Headless e-commerce website (Shopify + Sanity CMS)',
-						'Product catalog system for 500+ holiday decoration items',
-						'Blog and sales funnel content system',
-						'Streamlined checkout and cart experience for rental business',
-						'Content management system for blog and seasonal updates',
-						'Signature illustration style development',
-						'Brand style guide and illustration system and library',
-						'Custom iconography and graphic elements'
+						'Sanity Studio schema with validation and editor documentation, launched first so the RAC team could start entering content',
+						'Types generated from the Sanity schema, so each block has the same required and optional fields in the schema, the types, the query snippets, and the React components',
+						'A CLI pipeline that runs original icons and illustrations through SVGO and SVGR, making them selectable in Sanity and rendering them as React components on the site',
+						'Asymmetric brand shapes implemented as both clip-paths and SVG backgrounds'
 					]
 				}
 			},
@@ -83,8 +126,14 @@ export const clientDetails = {
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-RACsite.png', alt: 'Rent-A-Christmas website' },
-						{ src: '/assets/gal-RACStyleGuide.png', alt: 'Brand style guide' }
+						{
+							src: '/assets/gal-RACStyleGuide.png',
+							alt: 'Pages from the Rent-A-Christmas brand style guide'
+						},
+						{
+							src: '/assets/RAC_STYLE.png',
+							alt: 'An illustrated Christmas tree with gifts and a string of lights'
+						}
 					],
 					columns: 2
 				}
@@ -93,18 +142,13 @@ export const clientDetails = {
 				type: 'link',
 				data: {
 					primary: {
-						text: 'Vis',
+						text: 'Visit the site',
 						href: 'https://www.rent-a-christmas.com'
-					},
-					secondary: {
-						text: 'View on Behance',
-						href: 'https://www.behance.net/gallery/179954055/Rent-A-Christmas-Website'
 					}
 				}
 			}
 		]
 	},
-
 	pex: {
 		slug: 'pex',
 		title: 'PEX',
