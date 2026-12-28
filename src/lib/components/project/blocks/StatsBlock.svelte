@@ -16,7 +16,7 @@
 		gsap.registerPlugin(ScrollTrigger);
 
 		// Staggered elastic bounce animation
-		gsap.from('.stat-card', {
+		const tween = gsap.from('.stat-card', {
 			scale: 0,
 			opacity: 0,
 			stagger: 0.1,
@@ -28,6 +28,11 @@
 				once: true
 			}
 		});
+
+		// also kills the ScrollTrigger if it hasn't fired by the time we leave the page
+		return () => {
+			tween.kill();
+		};
 	});
 </script>
 

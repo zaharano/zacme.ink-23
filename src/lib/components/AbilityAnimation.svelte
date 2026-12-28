@@ -38,7 +38,7 @@
 		// couldn't put the list in the svg because would have to position everything
 		// so funky times resizing the text for container, percent moves, can't use svg masks
 		// in the future, build as svg text w positions via JS loop
-		window.onresize = sizeListText;
+		window.addEventListener('resize', sizeListText);
 
 		ScrollTrigger.create({
 			animation: abilTL,
@@ -153,6 +153,13 @@
 				delay: 1
 			})
 			.timeScale(1.6);
+
+		// killing the timeline also kills its ScrollTrigger, which otherwise outlives the
+		// page and piles up, attached to a detached element, on every visit
+		return () => {
+			window.removeEventListener('resize', sizeListText);
+			abilTL.kill();
+		};
 	});
 </script>
 

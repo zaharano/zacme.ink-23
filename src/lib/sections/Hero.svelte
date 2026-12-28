@@ -11,6 +11,10 @@
 	onMount(() => {
 		gsap.registerPlugin(TextPlugin, DrawSVGPlugin);
 
+		// set on destroy so the endless sparkle loop below stops rescheduling itself
+		let destroyed = false;
+		const sparkles = gsap.utils.toArray<HTMLElement>('.sparkle');
+
 		//reset tl function
 		const resetTL = function (this: gsap.core.Timeline) {
 			this.restart().pause();
@@ -46,7 +50,7 @@
 			nudges = { x: 0, y: 0 };
 
 		// fade in bitz
-		gsap.fromTo(
+		const bitzTween = gsap.fromTo(
 			'#bitz',
 			{
 				autoAlpha: 0
@@ -149,8 +153,8 @@
 					stagger: 0.2,
 					ease: 'power2.out',
 					onComplete: () => {
-						gsap.utils.toArray('.sparkle').forEach((ele) => {
-							randomMove(ele as HTMLElement);
+						sparkles.forEach((ele) => {
+							randomMove(ele);
 						});
 					}
 				},
@@ -188,6 +192,7 @@
 
 		// infinite random yoyo verticle moves or blinkies for sparkles
 		function randomMove(ele: HTMLElement) {
+			if (destroyed) return;
 			if (Math.random() > 0.2) {
 				gsap.to(ele, {
 					y: `+=${gsap.utils.random(-20, 20)}`,
@@ -428,6 +433,15 @@
 				autoAlpha: 0
 			})
 			.timeScale(1.5);
+
+		// The home page remounts this component on every visit (see heroKey in
+		// routes/+page.svelte). Without this, each old instance kept animating its
+		// detached elements forever.
+		return () => {
+			destroyed = true;
+			[speechTL, desTL, animTL, codeTL, bitzTween].forEach((anim) => anim.kill());
+			gsap.killTweensOf(sparkles);
+		};
 	});
 </script>
 
