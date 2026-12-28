@@ -25,7 +25,8 @@
 	<meta name="description" content="Zach brags about doing things" />
 </svelte:head>
 
-<main id="main">
+<!-- not a <main>: the layout already wraps the page in one -->
+<div id="main">
 	{#key heroKey}
 		<Hero />
 	{/key}
@@ -33,4 +34,4 @@
 	<ProjectSection />
 	<AboutSection />
 	<ContactSection />
-</main>
+</div>
