@@ -397,6 +397,12 @@
 
 		// dev slider
 		// GSDevTools.create({animation: tl})
+
+		// killing the timeline also kills its ScrollTrigger, which otherwise outlives the
+		// page and piles up, attached to a detached element, on every visit
+		return () => {
+			tl.kill();
+		};
 	});
 </script>
 

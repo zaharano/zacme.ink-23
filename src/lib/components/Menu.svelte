@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 	import { fly } from 'svelte/transition';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import ClickOutside from './ClickOutside.svelte';
 
 	let open = false;
@@ -11,6 +12,7 @@
 	// this is a ref that gets bound to the hamburger button
 	let hamburglar: HTMLButtonElement;
 	let clickOutside;
+	let nav: HTMLElement;
 
 	const menu = [
 		{
@@ -44,8 +46,15 @@
 				gsap.to(window, { duration: 0.8, scrollTo: element, ease: 'power2.out' });
 			}
 		} else {
-			// Let the link navigate normally
+			// Let the link navigate normally (to the section on the home page)
 			handleClick();
+		}
+	}
+
+	function handleKeydown(e: KeyboardEvent) {
+		if (open && e.key === 'Escape') {
+			handleClick();
+			hamburglar.focus();
 		}
 	}
 
@@ -53,6 +62,9 @@
 	function handleClick() {
 		open = !open;
 		if (open) {
+			// The nav sits before the button in the DOM, so Tab from the button would skip
+			// the menu and land on the page behind it. Start keyboard users on the first link.
+			tick().then(() => nav?.querySelector('a')?.focus());
 			const tl = gsap.timeline();
 			tl.to('#line1', {
 				rotate: 225,
@@ -112,15 +124,18 @@
 	});
 </script>
 
+<svelte:window on:keydown={handleKeydown} />
+
 <div class="container">
 	{#if open}
 		<ClickOutside bind:this={clickOutside} exclude={[hamburglar]} on:clickoutside={handleClick}>
-			<nav class="menu" transition:fly={{ y: 50, duration: 180 }}>
+			<nav class="menu" bind:this={nav} transition:fly={{ y: 50, duration: 180 }}>
 				<ul>
 					{#each menu as { txt, href }, i (href)}
 						{#if open}
 							<li in:fly={{ y: -35, duration: 140, delay: i * 70 + 100 }}>
-								<a href="#{href}" on:click={(e) => menuAct(href, e)}>{txt}</a>
+								<!-- full path, so the links also work from /work/ pages -->
+								<a href={resolve(`/#${href}`)} on:click={(e) => menuAct(href, e)}>{txt}</a>
 							</li>
 						{/if}
 					{/each}
@@ -128,7 +143,7 @@
 			</nav>
 		</ClickOutside>
 	{/if}
-	<button class="hamburguesa" aria-label="menu" bind:this={hamburglar}>
+	<button class="hamburguesa" aria-label="menu" aria-expanded={open} bind:this={hamburglar}>
 		<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<g>
 				<line id="line3" x1="10" y1="41.5" x2="50" y2="41.5" />

@@ -17,7 +17,7 @@
 		gsap.registerPlugin(ScrollTrigger);
 
 		// Fade in on scroll
-		gsap.from(container, {
+		const tween = gsap.from(container, {
 			opacity: 0,
 			y: 40,
 			duration: 0.8,
@@ -28,6 +28,11 @@
 				once: true
 			}
 		});
+
+		// also kills the ScrollTrigger if it hasn't fired by the time we leave the page
+		return () => {
+			tween.kill();
+		};
 	});
 </script>
 

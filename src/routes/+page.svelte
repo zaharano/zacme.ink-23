@@ -21,7 +21,8 @@
 	description="Zach Rais-Norman is an integrative designer, animator and developer in Brooklyn, NY. Selected client work and personal projects."
 />
 
-<main id="main">
+<!-- not a <main>: the layout already wraps the page in one -->
+<div id="main">
 	{#key heroKey}
 		<Hero />
 	{/key}
@@ -29,4 +30,4 @@
 	<ProjectSection />
 	<AboutSection />
 	<ContactSection />
-</main>
+</div>

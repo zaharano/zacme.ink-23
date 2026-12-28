@@ -13,9 +13,11 @@
 		gsap.registerPlugin(ScrollTrigger);
 
 		// Refresh ScrollTrigger after content loads to fix animation positioning
-		setTimeout(() => {
+		const refreshTimer = setTimeout(() => {
 			ScrollTrigger.refresh();
 		}, 100);
+
+		return () => clearTimeout(refreshTimer);
 	});
 </script>
 
@@ -47,6 +49,9 @@
 <style>
 	.client-page {
 		min-height: 100vh;
+		/* Same gutters as the home page's sections (see +layout.svelte), so the fixed
+		   logo and menu button sit beside the content instead of on top of it. */
+		width: var(--pagewidth);
 		max-width: 1400px;
 		margin: 0 auto;
 		padding: 0 1rem;
