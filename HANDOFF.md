@@ -64,6 +64,19 @@ Remaining gaps:
 - `src/routes/+error.svelte` is the 404/error page.
 - `.claude/worktrees` is ignored by git, Prettier and ESLint (agent worktrees live there).
 
+### QA sweep (2026-12-28, Chromium only)
+
+Fixed and merged: pages opening part-way down after navigation, header and menu overlapping work-page content, menu links dead on work pages, menu keyboard support, gallery tiles flickering, layout shift from gallery images, leaked ScrollTriggers, the About photo gap, footer placement on short pages.
+
+Known and not fixed:
+
+- Hero: during the "developer" step the opening code tag overlaps "and" at 390, 768 and 1920 wide (`.code-open { left: -23% }` in `src/lib/sections/Hero.svelte`).
+- `Button.svelte` is `a > button` and `ProjectCard.svelte` nests `button > a > button`. Invalid HTML; works in Chromium, untested in Safari and Firefox.
+- Stat cards wrap 3+1 between about 950 and 1150px wide.
+- No `prefers-reduced-motion` handling outside the gallery.
+- Every section heading is an `<h1>`; `id="ability"` is duplicated in `AbilityAnimation.svelte`.
+- Nothing has been checked in Safari, Firefox or on a real phone.
+
 ### Optional tech follow-ups
 
 - `svelte-click-outside` triggers a harmless "missing exports condition" warning in dev; could be replaced with a small action.
