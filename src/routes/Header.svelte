@@ -1,9 +1,12 @@
 <script>
 	import Menu from '../lib/components/Menu.svelte';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+	import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+	import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
@@ -15,18 +18,41 @@
 		}
 	}
 
+	/** @type {gsap.core.Timeline | undefined} */
+	let bgTL;
+
+	// Fades in the header background (only shown below 850px, see CSS) once content
+	// starts to scroll underneath the logo and menu button.
+	function setupHeaderBg() {
+		// kill() also kills the timeline's ScrollTrigger
+		bgTL?.kill();
+
+		const hero = document.querySelector('#speech');
+		bgTL = gsap.timeline({
+			scrollTrigger: hero
+				? // home: fade in as the speech bubble scrolls out under the header
+					{ scrub: true, trigger: hero, start: '10% top' }
+				: // pages without the hero: fade in over the first bit of scrolling
+					{ scrub: true, start: 0, end: 60 }
+		});
+		bgTL.fromTo('.header-bg', { autoAlpha: 0 }, { autoAlpha: 1 });
+	}
+
 	onMount(() => {
-		gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-		const tl = gsap.timeline({
-			scrollTrigger: {
-				scrub: true,
-				trigger: '#speech',
-				start: '10% top'
-			}
-		});
-		tl.to('.header-bg', {
-			autoAlpha: 1
-		});
+		// DrawSVG and Physics2D are for the Footer's flower animation. They used to be
+		// registered only by VennAnimation on the home page, so landing directly on any
+		// other page left the footer animation without them. Header mounts before Footer.
+		gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, DrawSVGPlugin, Physics2DPlugin);
+
+		return () => bgTL?.kill();
+	});
+
+	// The trigger has to be rebuilt after every navigation: the hero only exists on the
+	// home page, and it is a new element each time the home page is entered.
+	afterNavigate(async () => {
+		// the home page remounts its Hero in its own afterNavigate; wait for that
+		await tick();
+		setupHeaderBg();
 	});
 </script>
 
