@@ -2,10 +2,14 @@
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+	import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
 
 	const year = new Date().getFullYear();
 
 	onMount(() => {
+		gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, Physics2DPlugin);
+
 		const footflower = gsap.timeline({
 			// onComplete: sway,
 			paused: true,

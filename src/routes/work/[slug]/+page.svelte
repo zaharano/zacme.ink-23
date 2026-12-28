@@ -48,7 +48,6 @@
 
 <style>
 	.client-page {
-		min-height: 100vh;
 		/* Same gutters as the home page's sections (see +layout.svelte), so the fixed
 		   logo and menu button sit beside the content instead of on top of it. */
 		width: var(--pagewidth);
@@ -76,8 +75,9 @@
 		line-height: 1.5;
 	}
 
+	/* Room for the footer flower, which rises about 115px above the footer. */
 	.content {
-		margin-bottom: 4rem;
+		margin-bottom: 9rem;
 	}
 
 	@media (max-width: 768px) {

@@ -27,9 +27,18 @@
 </div>
 
 <style>
+	/* Column layout so the footer sits at the bottom of the window on short pages. */
+	.app {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100dvh;
+	}
+
 	main {
+		flex: 1 0 auto;
+		width: 100%;
 		text-align: center;
-		margin: auto;
 	}
 
 	:global(section) {
