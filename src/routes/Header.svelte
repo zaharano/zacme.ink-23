@@ -44,7 +44,19 @@
 		// other page left the footer animation without them. Header mounts before Footer.
 		gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, DrawSVGPlugin, Physics2DPlugin);
 
-		return () => bgTL?.kill();
+		// Re-measure trigger positions whenever the page's height changes after they were
+		// set up: images arriving late, or a client-side navigation, after which the
+		// Footer's trigger (it lives in the layout) still had the previous page's
+		// positions. refresh(true) is debounced and waits for any scrolling to finish.
+		const resizeObserver = new ResizeObserver(() => ScrollTrigger.refresh(true));
+		// <main> rather than <body>, which is fixed at height: 100% (styles.css)
+		const main = document.querySelector('main');
+		if (main) resizeObserver.observe(main);
+
+		return () => {
+			resizeObserver.disconnect();
+			bgTL?.kill();
+		};
 	});
 
 	// The trigger has to be rebuilt after every navigation: the hero only exists on the
