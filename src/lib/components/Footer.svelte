@@ -3,6 +3,8 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+	const year = new Date().getFullYear();
+
 	onMount(() => {
 		const footflower = gsap.timeline({
 			// onComplete: sway,
@@ -204,14 +206,12 @@
 	<div>
 		<h3 class="sc">more of my work</h3>
 		<ul>
-			<li><a href="https://www.behance.net/zernesque">Behance</a></li>
-
 			<li><a href="https://github.com/zaharano">Github</a></li>
 		</ul>
 	</div>
 	<small class="sc">
 		<span>Designed and built by Zachary Hamias Rais-Norman</span> –
-		<span>Copyright© 2020 ZACME LLC. It's official.</span>
+		<span>Copyright© 2020–{year} ZACME LLC. It's official.</span>
 		<!-- <span>I made this!</span> -->
 	</small>
 </footer>

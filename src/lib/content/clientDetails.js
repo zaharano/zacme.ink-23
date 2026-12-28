@@ -6,10 +6,10 @@ export const clientDetails = {
 		slug: 'tribeca',
 		title: 'Tribeca Aesthetics',
 		subtitle: 'Rebrand and website',
-		heroImage: './assets/ph.svg',
+		heroImage: '/assets/gal-TribecaHome.webp',
 		cardData: {
-			src: './assets/ph.svg',
-			alt: 'Tribeca Aesthetics Logo',
+			src: './assets/gal-TribecaHome.webp',
+			alt: 'The Tribeca Aesthetics website home page',
 			tags: ['branding', 'webdev'],
 			body: 'A rebrand and new Webflow website for a center for regenerative aesthetics.'
 		},
@@ -28,6 +28,39 @@ export const clientDetails = {
 				data: {
 					text: '<p>Tribeca Aesthetics is a center for regenerative aesthetics. I helped with their rebrand and designed and built their new website in Webflow, which increased site traffic and brought in new clients.</p>'
 				}
+			},
+			{
+				type: 'gallery',
+				data: {
+					images: [
+						{
+							src: '/assets/gal-TribecaHome.webp',
+							alt: 'The Tribeca Aesthetics home page: a hero reading “Premiere center for regenerative aesthetics”'
+						},
+						{
+							src: '/assets/gal-TribecaDoctor.webp',
+							alt: 'The “Meet the doctor” section of the Tribeca Aesthetics site, under a row of press logos'
+						},
+						{
+							src: '/assets/gal-TribecaFocus.webp',
+							alt: 'The “Areas of focus” carousel on the Tribeca Aesthetics site'
+						},
+						{
+							src: '/assets/gal-TribecaMobile.webp',
+							alt: 'Three phone-sized views of the Tribeca Aesthetics site'
+						}
+					],
+					columns: 2
+				}
+			},
+			{
+				type: 'link',
+				data: {
+					primary: {
+						text: 'Visit the site',
+						href: 'https://www.tribecaaesthetics.com'
+					}
+				}
 			}
 		]
 	},
@@ -36,9 +69,9 @@ export const clientDetails = {
 		slug: 'rac',
 		title: 'Rent-A-Christmas',
 		subtitle: 'Brand, illustration, and e-commerce',
-		heroImage: '/assets/gal-RACsite.png',
+		heroImage: '/assets/gal-RACsite.webp',
 		cardData: {
-			src: './assets/gal-RACsite.png',
+			src: './assets/gal-RACsite.webp',
 			alt: 'A thumbnail of the Rent-A-Christmas website',
 			tags: ['illustration', 'branding', 'webdev'],
 			body: 'A years-long partnership developing brand identity, a playful illustration library, and marketing collateral for this full-service Christmas decoration rental company. Capped off with a modern headless e-commerce website build that weaves the whimsical brand throughout a professional and modern rental experience.'
@@ -63,7 +96,7 @@ export const clientDetails = {
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-RACsite.png', alt: 'The Rent-A-Christmas website' },
+						{ src: '/assets/gal-RACsite.webp', alt: 'The Rent-A-Christmas website' },
 						{
 							src: '/assets/gal-RACbuses.png',
 							alt: 'Illustrated buildings in snow globes: a cafe, a hotel, a hospital, and an office tower'

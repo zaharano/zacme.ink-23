@@ -4,6 +4,7 @@
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import ContentBlock from '#lib/components/project/ContentBlock.svelte';
 	import BackButton from '#lib/components/project/BackButton.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 
 	export let data;
 	const { client } = data;
@@ -18,10 +19,11 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{client.title} - Zach's Portfolio</title>
-	<meta name="description" content={client.subtitle} />
-</svelte:head>
+<Seo
+	title="{client.title} · Zach Rais-Norman"
+	description={client.cardData?.body ?? client.subtitle}
+	path="/work/{client.slug}"
+/>
 
 <div class="client-page">
 	<div class="back-button-container">

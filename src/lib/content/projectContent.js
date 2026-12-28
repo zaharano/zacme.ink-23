@@ -12,7 +12,7 @@
 
 export const personalProjects = [
 	{
-		src: './assets/' + 'gal-Megacorp.png',
+		src: './assets/' + 'gal-Megacorp.webp',
 		alt: 'A thumbnail of the Megacorp website',
 		tags: ['js', 'svelte', 'gamedesign'],
 		title: 'Corpo Adventure',
