@@ -6,7 +6,7 @@
 	import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 	import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 	import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
@@ -53,6 +53,16 @@
 		// the home page remounts its Hero in its own afterNavigate; wait for that
 		await tick();
 		setupHeaderBg();
+	});
+
+	// Start a new page from the top before it mounts. SvelteKit resets the scroll position
+	// only after the new page's components have mounted, so their ScrollTriggers would see
+	// the old page's scroll offset and fire scroll-triggered animations straight away.
+	// Back/forward (popstate) and #hash targets are left for SvelteKit to position.
+	onNavigate((navigation) => {
+		if (navigation.type !== 'popstate' && !navigation.to?.url.hash) {
+			window.scrollTo(0, 0);
+		}
 	});
 </script>
 

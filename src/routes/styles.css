@@ -180,10 +180,11 @@ button {
 	background: var(--acct);
 }
 
-html {
-	scroll-behavior: smooth;
-}
-
+/*
+  No `scroll-behavior: smooth` on html: it turns SvelteKit's scroll reset/restore on
+  navigation into an animated scroll, which ScrollTrigger.refresh() then cancels part-way,
+  leaving the new page scrolled to the middle. In-page links scroll with GSAP's ScrollToPlugin.
+*/
 html,
 body {
 	position: relative;
