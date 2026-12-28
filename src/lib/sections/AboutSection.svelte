@@ -53,6 +53,7 @@
 	}
 
 	#imgwrapper {
+		display: flex;
 		border: var(--border);
 		border-bottom: 4px solid var(--gray);
 		border-radius: 10px;
@@ -64,8 +65,11 @@
 	}
 
 	#imgwrapper > img {
+		/* The wrapper is a flex container so the photo stretches to its full height.
+		   (height: 100% only worked in the side-by-side layout; stacked, the wrapper's
+		   height is just a min-height, and the photo left an empty band below itself.) */
 		width: 100%;
-		height: 100%;
+		min-width: 0;
 		object-fit: cover;
 		aspect-ratio: 3/2;
 	}
