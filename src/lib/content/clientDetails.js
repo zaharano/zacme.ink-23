@@ -81,8 +81,8 @@ export const clientDetails = {
 				type: 'stats',
 				data: {
 					domain: 'Consumer & Commercial Rentals',
-					year: '2020-2025',
-					role: 'Full-stack Developer & Brand Designer',
+					year: '2020-2023',
+					role: 'Contract Brand Designer & Web Developer',
 					skills: ['Illustration', 'Brand Design', 'Web Design', 'Full-stack Development']
 				}
 			},
@@ -96,18 +96,29 @@ export const clientDetails = {
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-RACsite.webp', alt: 'The Rent-A-Christmas website' },
 						{
-							src: '/assets/gal-RACbuses.png',
-							alt: 'Illustrated buildings in snow globes: a cafe, a hotel, a hospital, and an office tower'
+							src: '/assets/gal-RACsite.webp',
+							alt: 'The Rent-A-Christmas website home page'
 						},
 						{
-							src: '/assets/gal-RACvalues.png',
-							alt: 'Illustrations of elves carrying gifts and a decorated tree'
+							src: '/assets/gal-RAClogo.webp',
+							alt: 'The Rent-A-Christmas logo: a winking Santa above an arched green wordmark'
 						},
 						{
-							src: '/assets/gal-RACStyleGuide.png',
-							alt: 'Pages from the Rent-A-Christmas brand style guide'
+							src: '/assets/gal-RACbuildings.webp',
+							alt: 'Seven building illustrations from the library, labelled by business type: hotels, banks, events and parties, retail, doctor’s offices, managed property, and design studios'
+						},
+						{
+							src: '/assets/gal-RACbenefits.webp',
+							alt: 'Three elf illustrations under the heading “Benefits”: Magically Easy, Super Fun, and Storage Free'
+						},
+						{
+							src: '/assets/gal-RACcolors.webp',
+							alt: 'The brand colour palette from the Rent-A-Christmas style guide, with names and hex values'
+						},
+						{
+							src: '/assets/gal-RACprint.webp',
+							alt: 'Print examples from the style guide: a gift card, a business card, and two “Merry Christmas!” greeting cards'
 						}
 					],
 					columns: 2
@@ -141,8 +152,8 @@ export const clientDetails = {
 				type: 'stats',
 				data: {
 					domain: 'B2B Fintech',
-					year: '2018-2023',
-					role: 'UX Designer & Developer',
+					year: '2017-2025',
+					role: 'Contract Visual Designer',
 					skills: ['UX Design', 'Email Design', 'Video Production', 'Design Systems']
 				}
 			},
@@ -156,19 +167,40 @@ export const clientDetails = {
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-PEXOnboarding.png', alt: 'The PEX onboarding stepper component' },
+						{
+							src: '/assets/gal-PEXOnboarding.png',
+							alt: 'The PEX onboarding stepper component'
+						},
 						{
 							src: '/assets/gal-PEXatWork.png',
 							alt: 'A PEX@Work email with a feature video thumbnail'
 						},
-						{ src: '/assets/gal-PEXcard.png', alt: 'A grid of PEX card design comps' },
 						{
-							src: '/assets/gal-PEXcompsMocks.png',
-							alt: 'PEX cards beside a phone showing the PEX app'
+							src: '/assets/gal-PEXatWorkSeries.webp',
+							alt: 'Three emails from the PEX@Work customer education series, side by side'
 						},
-						{ src: '/assets/gal-PEXvids.png', alt: 'PEX mobile app screens' },
 						{
-							src: '/assets/gal-PEXSpaces.jpg',
+							src: '/assets/gal-PEXlanding.webp',
+							alt: 'The PEX@Work landing page for Custom Categories, with a feature video'
+						},
+						{
+							src: '/assets/gal-PEXcardDesigns.webp',
+							alt: 'A grid of twenty design variations for the PEX card, in vertical and horizontal layouts'
+						},
+						{
+							src: '/assets/gal-PEXcardAngled.webp',
+							alt: 'A render of the redesigned PEX Visa prepaid card'
+						},
+						{
+							src: '/assets/gal-PEXphoneCard.webp',
+							alt: 'A PEX card resting on a phone showing the PEX app'
+						},
+						{
+							src: '/assets/gal-PEXvids.png',
+							alt: 'PEX mobile app screens'
+						},
+						{
+							src: '/assets/gal-PEXbooth.webp',
 							alt: 'A PEX trade-show booth with a pop-up banner and branded tablecloth'
 						}
 					],
@@ -182,9 +214,9 @@ export const clientDetails = {
 		slug: 'lsf',
 		title: 'Life Sciences Foundation',
 		subtitle: 'Editorial design',
-		heroImage: '/assets/gal-LSFmag.png',
+		heroImage: '/assets/gal-LSFmag.webp',
 		cardData: {
-			src: './assets/gal-LSFmag.png',
+			src: './assets/gal-LSFmag.webp',
 			alt: 'A thumbnail showing off LSF magazine pages',
 			tags: ['print', 'editorial design', 'data viz'],
 			body: 'Telling the story of biotechnology in a quarterly print magazine.'
@@ -194,25 +226,44 @@ export const clientDetails = {
 				type: 'stats',
 				data: {
 					domain: 'Science History',
-					year: '2016-2018',
-					role: 'Designer & Production Lead',
+					year: '2010-2016',
+					role: 'Graphic Designer',
 					skills: ['Editorial Design', 'Data Visualization', 'Illustration', 'Print Production']
 				}
 			},
 			{
 				type: 'textImage',
 				data: {
-					text: '<p>Life Sciences Foundation was a nonprofit devoted to telling the story of the life sciences and biotechnology. I designed their quarterly print magazine, including data visualizations and editorial illustration, and managed print production.</p>'
+					text: '<p>Life Sciences Foundation was a nonprofit devoted to telling the story of the life sciences and biotechnology. I designed 12 issues of their quarterly magazine, which had a circulation of over 6,000, including its infographics, diagrams, and editorial illustration. I also designed and produced a 220-page book for the Biotech Hall of Fame awards.</p>'
 				}
 			},
 			{
 				type: 'gallery',
 				data: {
 					images: [
-						{ src: '/assets/gal-LSFmag.png', alt: 'An LSF Magazine cover and spread' },
 						{
-							src: '/assets/gal-LSFbook.png',
-							alt: 'A Biotech Hall of Fame awards book and interior spreads'
+							src: '/assets/gal-LSFmag.webp',
+							alt: 'The Spring 2015 cover of LSF Magazine beside an open spread titled “Biotech Battles Ebola”'
+						},
+						{
+							src: '/assets/gal-LSFbook.webp',
+							alt: 'The Biotech Hall of Fame awards book, “Honoring 25 Years of Biotech Leadership”, with three interior spreads'
+						},
+						{
+							src: '/assets/gal-LSFcovers.webp',
+							alt: 'The Fall 2015 issue of LSF Magazine, “The Microbiome”, on top of the Spring 2015 issue'
+						},
+						{
+							src: '/assets/gal-LSFmurmurations.webp',
+							alt: 'A magazine spread on starling murmurations, with a flock of small blue birds scattering out of the headline'
+						},
+						{
+							src: '/assets/gal-LSFmap.webp',
+							alt: 'A magazine spread with a world map coloured by the share of each country’s population that is undernourished'
+						},
+						{
+							src: '/assets/gal-LSFgenzyme.webp',
+							alt: 'A close view of a page from the awards book about Genzyme'
 						}
 					],
 					columns: 2
