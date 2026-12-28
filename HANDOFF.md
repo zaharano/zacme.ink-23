@@ -1,11 +1,11 @@
 # Handoff: getting zacme.ink deploying again + finishing project pages
 
-Last updated: 2026-12-03. Work happens on the `dev` branch; Vercel auto-deploys `main`.
+Last updated: 2026-12-28. Work happens on the `dev` branch; Vercel auto-deploys `main`.
 
 ## Goal
 
 1. Get the site deploying safely on Vercel with a current stack. **(Done, pending Vercel settings and merge.)**
-2. Replace links to Behance (the old Adobe-hosted case studies) with on-site project pages, and fill each with a modest amount of real content. **(In progress.)**
+2. Replace links to Behance (the old Adobe-hosted case studies) with on-site project pages, and fill each with a modest amount of real content. **(Done for the four client pages; personal project cards remain.)**
 
 ## Done so far (on `dev`)
 
@@ -34,26 +34,35 @@ Last updated: 2026-12-03. Work happens on the `dev` branch; Vercel auto-deploys 
 - **Personal projects** are **cards only**, no detail pages (data in `src/lib/content/projectContent.js`): Corpo Adventure / "corposim" (demo at https://corpomega.vercel.app/), Stolen Antiquities, Mirepoix (WIP food app), and maybe Whence They Came (WIP game).
 - All the external case-study links are Behance (`behance.net/gallery/...`), plus the Behance profile link in `src/lib/components/Footer.svelte`. No `myportfolio.com` links were found.
 
-### Content: status
+### Content: status (updated 2026-12-28)
 
 **Format decision (owner):** client pages are lean: a stats row, two or three sentences, an image gallery, and a link to the live site where there is one. No process write-ups, challenge/outcome sections or deliverables lists. Don't interview for backstory.
 
-All four client pages are built in that format (`src/lib/content/clientDetails.js`). Behance buttons are removed.
+All four client pages are built in that format (`src/lib/content/clientDetails.js`) and now have full-size galleries:
 
-Remaining gaps (fill them when the owner provides them; don't ask for more than this):
+- **Tribeca:** link to https://www.tribecaaesthetics.com plus four images captured from the live site (no design assets exist in the owner's Drive).
+- **RAC:** six images. The site capture is fresh; the rest come from the owner's Drive (`Work Files/Portfolio/2020/RAC*`, `Client Work/RAC/Logo Control 2020`).
+- **PEX:** nine images. Three are still the old 756px thumbnails (`gal-PEXOnboarding.png`, `gal-PEXatWork.png`, `gal-PEXvids.png`); no larger originals were found. They hold up at three columns.
+- **LSF:** six images from `Work Files/Portfolio/2020/LSF`, `Portfolio/Mag Content` and `Portfolio/Book Content`.
 
-- **Tribeca:** live site URL (then add a `link` block), screenshots for `heroImage` / `cardData.src` / a gallery (currently `ph.svg`).
-- **PEX:** start year is unconfirmed (owner said 2017 or 2018; page says 2018).
+Gallery images are 9:7 WebP, normally 1512x1176, so the grid rows stay even. Crop new ones to that ratio.
+
+Dates and role titles on the client pages follow the owner's CV (July 2025 PDF): PEX 2017-2025, RAC 2020-2023, LSF 2010-2016. Tribeca is 2024-2026.
+
+Behance links are gone, including the footer profile link.
+
+Remaining gaps:
+
+- **Personal project cards:** Mirepoix and Stolen Antiquities still use `ph.svg` and `href: '#'`. Owner to decide: give them an image and a real link, mark them as in progress, or hide them. Whence They Came has no card yet.
 - **RAC:** optional link to the Figma brand guide, if it's public.
+- `static/assets/birthAnnounceOriginal.jpg` (3.3 MB) is unused but publicly served; ask the owner before deleting.
+- `gal-Ghosh.png` / `gal-Ghosh2.png` are unused (Ghosh isn't in the project list; ask before using).
 
-### Content: later rounds
+### Launch hygiene (done)
 
-- Personal project cards: title, one-line description (under ~120 chars), tags, image, link/button text for each. Stolen Antiquities and Mirepoix currently use the placeholder `ph.svg` and `href: '#'`. Whence They Came has no card yet.
-
-### Content cleanup already spotted
-
-- Still unused in `static/assets/`: `RAC_STYLE`, `gal-PEXSpaces.png`, `gal-Ghosh`, `gal-Ghosh2` (Ghosh isn't in the project list; ask before using).
-- Duplicates to delete: `gal-LSFbook copy.webp`, `gal-RACbuses copy.webp`, `gal-RACStyleGuide copy.webp` (check they're unreferenced first).
+- `src/lib/components/Seo.svelte` sets title, description, canonical and share tags per page; the share image is `static/og.png`. The canonical host is `https://www.zacme.ink`.
+- `src/routes/+error.svelte` is the 404/error page.
+- `.claude/worktrees` is ignored by git, Prettier and ESLint (agent worktrees live there).
 
 ### Optional tech follow-ups
 
