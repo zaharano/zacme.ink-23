@@ -85,7 +85,8 @@
 	.gallery-item img {
 		width: 100%;
 		height: auto;
-		/* Reserve the tile's height before the image loads (the gallery images are 756x588).
+		/* Reserve the tile's height before the image loads (the gallery images are 9:7,
+		   756x588 or a multiple of it).
 		   Without this the page is too short when SvelteKit restores scroll on back/forward.
 		   `auto` lets an image with a different shape use its own ratio once it has loaded. */
 		aspect-ratio: auto 756 / 588;
