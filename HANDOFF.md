@@ -66,11 +66,10 @@ Remaining gaps:
 
 ### QA sweep (2026-12-28, Chromium only)
 
-Fixed and merged: pages opening part-way down after navigation, header and menu overlapping work-page content, menu links dead on work pages, menu keyboard support, gallery tiles flickering, layout shift from gallery images, leaked ScrollTriggers, the About photo gap, footer placement on short pages.
+Fixed and merged: pages opening part-way down after navigation, header and menu overlapping work-page content, menu links dead on work pages, menu keyboard support, gallery tiles flickering, layout shift from gallery images, leaked ScrollTriggers, the About photo gap, footer placement on short pages, and the hero's code tag covering "and" on phones and tablets ("and" now slides aside while the tag shows; see `makeRoomForTag` in `src/lib/sections/Hero.svelte`).
 
 Known and not fixed:
 
-- Hero: during the "developer" step the opening code tag overlaps "and" at 390, 768 and 1920 wide (`.code-open { left: -23% }` in `src/lib/sections/Hero.svelte`).
 - `Button.svelte` is `a > button` and `ProjectCard.svelte` nests `button > a > button`. Invalid HTML; works in Chromium, untested in Safari and Firefox.
 - Stat cards wrap 3+1 between about 950 and 1150px wide.
 - No `prefers-reduced-motion` handling outside the gallery.

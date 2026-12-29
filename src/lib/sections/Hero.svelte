@@ -7,6 +7,7 @@
 	let desWord: HTMLSpanElement;
 	let animWord: HTMLSpanElement;
 	let codeWord: HTMLSpanElement;
+	let andWord: HTMLSpanElement;
 
 	onMount(() => {
 		gsap.registerPlugin(TextPlugin, DrawSVGPlugin);
@@ -354,7 +355,32 @@
 			codeTL.play();
 		};
 
+		// The opening tag hangs off the left of "developer." and needs about a quarter
+		// of that word's width. When "and" sits right before it on the same line there
+		// is only a space there, so one of the two words steps aside while the tags
+		// are showing. Measured on each play because the line breaks change with width.
+		const makeRoomForTag = () => {
+			const and = andWord.getBoundingClientRect();
+			const code = codeWord.getBoundingClientRect();
+			const sameLine = (a: DOMRect, b: DOMRect) => Math.abs(a.top - b.top) < a.height / 2;
+			if (!sameLine(and, code)) return;
+			const overlap = and.right - (code.left - code.width * 0.23) + code.width * 0.03;
+			if (overlap <= 0) return;
+			const tween = { duration: 0.3, ease: 'power2.out', overwrite: true };
+			if (sameLine(animWord.getBoundingClientRect(), and)) {
+				// "animator" is in the way on the left, so "developer." moves right instead
+				const room = window.innerWidth - (code.right + code.width * 0.25) - 8;
+				gsap.to(codeWord, { ...tween, x: Math.max(0, Math.min(overlap, room)) });
+			} else {
+				gsap.to(andWord, { ...tween, x: -overlap });
+			}
+		};
+		const closeRoomForTag = () => {
+			gsap.to([andWord, codeWord], { duration: 0.3, ease: 'power2.inOut', x: 0, overwrite: true });
+		};
+
 		codeTL
+			.call(makeRoomForTag)
 			.set('.code-tag', {
 				margin: '.4rem',
 				autoAlpha: 1
@@ -428,6 +454,7 @@
 				skewX: 0,
 				ease: 'ease-out'
 			})
+			.call(closeRoomForTag)
 			.set('.code-tag', {
 				margin: '0',
 				autoAlpha: 0
@@ -441,6 +468,7 @@
 			destroyed = true;
 			[speechTL, desTL, animTL, codeTL, bitzTween].forEach((anim) => anim.kill());
 			gsap.killTweensOf(sparkles);
+			gsap.killTweensOf([andWord, codeWord]);
 		};
 	});
 </script>
@@ -487,7 +515,7 @@
 			</div>
 		</span>
 		<span class="word animator" bind:this={animWord}> animator </span>
-		and
+		<span class="and" bind:this={andWord}>and</span>
 		<span class="word code" bind:this={codeWord}>
 			<span class="code-tag code-open"></span>
 			<span class="code-em">developer.</span>
@@ -659,6 +687,11 @@
 	}
 
 	.code-em {
+		display: inline-block;
+	}
+
+	/* inline-block so it can be moved with a transform (see makeRoomForTag) */
+	.and {
 		display: inline-block;
 	}
 
