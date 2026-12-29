@@ -53,7 +53,7 @@ Behance links are gone, including the footer profile link.
 
 Remaining gaps:
 
-- **Personal project cards:** Mirepoix and Stolen Antiquities still use `ph.svg` and `href: '#'`. Owner to decide: give them an image and a real link, mark them as in progress, or hide them. Whence They Came has no card yet.
+- **Personal project cards:** all three link to live sites: Corpo Adventure (corpomega.vercel.app), Mirepoix (mirepoix.vercel.app) and Stolen Antiquities (stolen-antiquities.com). Card images are captures of each site. Whence They Came has no card yet.
 - **RAC:** optional link to the Figma brand guide, if it's public.
 - `static/assets/birthAnnounceOriginal.jpg` (3.3 MB) is unused but publicly served; ask the owner before deleting.
 - `gal-Ghosh.png` / `gal-Ghosh2.png` are unused (Ghosh isn't in the project list; ask before using).

@@ -23,25 +23,25 @@ export const personalProjects = [
 		}
 	},
 	{
-		src: './assets/ph.svg',
-		alt: 'Mirepoix App',
-		tags: ['react native', 'mobile', 'cooking'],
+		src: './assets/' + 'gal-Mirepoix.webp',
+		alt: 'The Mirepoix home page',
+		tags: ['next.js', 'postgres', 'cooking'],
 		title: 'Mirepoix',
-		body: 'A culinary companion app for managing recipes and meal prep.',
+		body: 'A recipe app for families: import recipes from a link or a photo, plan meals, and build shopping lists.',
 		button: {
-			txt: 'coming soon',
-			href: '#'
+			txt: 'visit the site',
+			href: 'https://mirepoix.vercel.app'
 		}
 	},
 	{
-		src: './assets/ph.svg',
-		alt: 'Stolen Antiquities App',
-		tags: ['game', 'mobile', 'mystery'],
+		src: './assets/' + 'gal-StolenAntiquities.webp',
+		alt: 'The Stolen Antiquities title screen',
+		tags: ['react', 'maps', 'gamedesign'],
 		title: 'Stolen Antiquities',
-		body: 'An interactive mystery game about recovering lost artifacts.',
+		body: 'A daily geography game: return ten objects from the Met’s collection to where they came from.',
 		button: {
-			txt: 'coming soon',
-			href: '#'
+			txt: 'play the game',
+			href: 'https://stolen-antiquities.com'
 		}
 	}
 ];
